@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="container narrow">
+  <h1>Цены и программы</h1>
+  <p class="muted">Выберите формат: от одного дня до полного недельного погружения. Без телефонов и суеты — только вы и процесс.</p>
+</section>
+
+<section class="container pricing-grid">
+  {% for p in plans %}
+  <article class="price-card {% if p.featured %}featured{% endif %}">
+    {% if p.featured %}<div class="pc-badge">Рекомендуем</div>{% endif %}
+    <h3 class="pc-title">{{ p.title }}</h3>
+    <div class="pc-price">{{ p.price }}</div>
+    <ul class="pc-list">
+      {% for b in p.bullets %}
+      <li>{{ b }}</li>
+      {% endfor %}
+    </ul>
+    <a class="btn pc-cta" href="{{ url_for('booking') }}">{{ p.cta }}</a>
+  </article>
+  {% endfor %}
+</section>
+
+<section class="container tiny muted">
+  *В стоимость не включено питание и проживание (по запросу подберём варианты). Индивидуальные сессии можно добавить к любому пакету.
+</section>
+{% endblock %}

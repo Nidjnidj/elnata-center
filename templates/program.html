@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="container narrow">
+  <h1>Программа дня</h1>
+  <p class="muted">Примерный тайминг. Фактическое расписание может меняться под группу.</p>
+  <div class="timeline">
+    {% for time, item in schedule %}
+      <div class="t-row">
+        <div class="t-time">{{ time }}</div>
+        <div class="t-dot"></div>
+        <div class="t-item">{{ item }}</div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

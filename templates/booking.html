@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="container narrow">
+  <h1>Записаться</h1>
+  <form method="post" class="form">
+    <div class="grid-2">
+      <label>Имя
+        <input type="text" name="name" required placeholder="Ваше имя"/>
+      </label>
+      <label>Телефон
+        <input type="tel" name="phone" required placeholder="+994…" pattern="[+0-9\s()-]{6,}"/>
+      </label>
+    </div>
+    <div class="grid-2">
+      <label>Email (необязательно)
+        <input type="email" name="email" placeholder="you@example.com"/>
+      </label>
+      <label>Дата начала
+        <input type="date" name="start" required/>
+      </label>
+    </div>
+    <label>Пакет
+      <select name="package">
+        <option>1 день</option>
+        <option>3 дня</option>
+        <option>7 дней</option>
+      </select>
+    </label>
+    <label>Комментарий / запрос
+      <textarea name="notes" rows="4" placeholder="Коротко опишите ваш запрос или пожелания"></textarea>
+    </label>
+    <button class="btn" type="submit">Отправить заявку</button>
+  </form>
+</section>
+{% endblock %}

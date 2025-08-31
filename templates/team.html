@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="container narrow">
+  <h1>Наша команда</h1>
+  <p class="muted">Специалисты, которые бережно сопровождают ваш процесс: психотерапия, йога, дыхание, творчество.</p>
+</section>
+
+<section class="container team-grid">
+  {% for m in team %}
+  <article class="team-card">
+    <img src="{{ m.photo }}" alt="{{ m.name }}" class="team-photo"/>
+    <div class="team-body">
+      <h3 class="team-name">{{ m.name }}</h3>
+      <div class="team-role">{{ m.role }}</div>
+      <p class="team-desc">{{ m.desc }}</p>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+
+<section class="container callout">
+  <div class="callout-inner">
+    <h2>Хотите познакомиться ближе?</h2>
+    <p>Опишите свой запрос — мы порекомендуем подходящего специалиста.</p>
+    <a class="btn" href="{{ url_for('booking') }}">Оставить заявку</a>
+  </div>
+</section>
+{% endblock %}

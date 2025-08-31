@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- HERO -->
+<section class="hero container">
+  <div class="hero-left">
+    <div class="badge">Без телефонов и гаджетов</div>
+    <h1>Время для себя: психотерапия, йога, медитации и творчество</h1>
+    <p class="lead">
+      Пространство полного погружения. Мы бережно поможем вам снизить тревогу, восстановить баланс,
+      вернуть чувствительность к телу и спокойствие ума.
+    </p>
+    <div class="hero-actions">
+      <a class="btn" href="{{ url_for('booking') }}">Записаться</a>
+      <a class="btn ghost" href="{{ url_for('program') }}">Посмотреть программу дня</a>
+    </div>
+    <div class="hero-meta">
+      <span>✔︎ Малые группы</span>
+      <span>✔︎ Индивидуальная поддержка</span>
+      <span>✔︎ Тихие зоны</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+      <img class="hero-logo" src="{{ url_for('static', filename='logo.svg') }}" alt="" />
+      <div class="hero-card-text">
+        <h3>El Nata — Центр Натальи</h3>
+        <p>“Тишина — это не отсутствие звука, а присутствие вас самих.”</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="container features">
+  <article class="feature">
+    <div class="f-ico">🧘</div>
+    <h3>Телесные практики</h3>
+    <p>Мягкая йога, дыхательные техники и релаксация для снижения напряжения.</p>
+  </article>
+  <article class="feature">
+    <div class="f-ico">🎨</div>
+    <h3>Творчество</h3>
+    <p>Арт-терапия, глина, скетчинг, звук — когда словам тесно, помогает форма и цвет.</p>
+  </article>
+  <article class="feature">
+    <div class="f-ico">💬</div>
+    <h3>Психотерапия</h3>
+    <p>Индивидуальная и групповая работа, поддержка и безопасное пространство.</p>
+  </article>
+</section>
+
+<!-- PREVIEW TIMELINE -->
+<section class="container timeline-preview">
+  <div class="tp-left">
+    <h2>Один день, структурированный заботой</h2>
+    <p class="muted">Утренние практики, дневные сессии и спокойный вечер. Полное переключение от суеты.</p>
+    <a class="btn small" href="{{ url_for('program') }}">Смотреть весь день</a>
+  </div>
+  <div class="tp-right">
+    <div class="t-row">
+      <div class="t-time">08:00</div><div class="t-dot"></div><div class="t-item">Йога и дыхание</div>
+    </div>
+    <div class="t-row">
+      <div class="t-time">10:00</div><div class="t-dot"></div><div class="t-item">Индивидуальная терапия</div>
+    </div>
+    <div class="t-row">
+      <div class="t-time">12:00</div><div class="t-dot"></div><div class="t-item">Арт-терапия</div>
+    </div>
+    <div class="t-row">
+      <div class="t-time">17:00</div><div class="t-dot"></div><div class="t-item">Танцевально-двигательная практика</div>
+    </div>
+    <div class="t-row">
+      <div class="t-time">20:00</div><div class="t-dot"></div><div class="t-item">Вечерняя медитация</div>
+    </div>
+  </div>
+</section>
+
+<!-- CARDS -->
+<section class="container cards">
+  <article class="card">
+    <h4>День тишины</h4>
+    <p>Полный RESET за 1 день: йога, медитации, короткие индивидуальные сессии.</p>
+  </article>
+  <article class="card">
+    <h4>3-дневная программа</h4>
+    <p>Глубже и мягче: разворачиваем процесс, даём стабильную опору.</p>
+  </article>
+  <article class="card">
+    <h4>Недельный ретрит</h4>
+    <p>Полное погружение без гаджетов: устойчивые изменения и обновление.</p>
+  </article>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="container callout">
+  <div class="callout-inner">
+    <h2>Готовы начать?</h2>
+    <p>Оставьте заявку — мы подберём формат под ваш запрос и состояние.</p>
+    <a class="btn" href="{{ url_for('booking') }}">Записаться</a>
+  </div>
+</section>
+
+{% endblock %}

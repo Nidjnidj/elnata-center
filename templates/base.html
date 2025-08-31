@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ BRAND.full }}</title>
+  <meta name="description" content="Ретрит-центр без гаджетов: психология, йога, медитации, арт-терапия.">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <!-- Top Bar: телефон + email -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>📍 {{ BRAND.address }}</span>
+      <span class="topbar-right">
+        <a href="tel:{{ BRAND.phone }}">📞 {{ BRAND.phone }}</a>
+        <span class="dot">•</span>
+        <a href="mailto:{{ BRAND.email }}">✉️ {{ BRAND.email }}</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- Навигация -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="{{ url_for('home') }}">
+        <img src="{{ url_for('static', filename='logo.svg') }}" alt="Логотип" width="40" height="40"/>
+        <span>{{ BRAND.short }}</span>
+      </a>
+      <nav>
+        <a href="{{ url_for('program') }}">Программа дня</a>
+        <a href="{{ url_for('services') }}">Услуги</a>
+        <a href="{{ url_for('rules') }}">Правила</a>
+        <a href="{{ url_for('team') }}">Команда</a>
+        <a href="{{ url_for('pricing') }}">Цены</a>
+        <a class="cta" href="{{ url_for('booking') }}">Записаться</a>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Сменить тему">🌓</button>
+
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="container flashes">
+          {% for cat, msg in messages %}
+            <div class="flash {{ cat }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Футер -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="foot-brand">{{ BRAND.full }}</div>
+        <div class="muted">{{ BRAND.tagline }}</div>
+      </div>
+      <div>
+        <div><strong>Контакты</strong></div>
+        <div>Тел: <a href="tel:{{ BRAND.phone }}">{{ BRAND.phone }}</a></div>
+        <div>Email: <a href="mailto:{{ BRAND.email }}">{{ BRAND.email }}</a></div>
+        <div>{{ BRAND.address }}</div>
+      </div>
+      <div>
+        <div><strong>Навигация</strong></div>
+        <div><a href="{{ url_for('program') }}">Программа дня</a></div>
+        <div><a href="{{ url_for('services') }}">Услуги</a></div>
+        <div><a href="{{ url_for('rules') }}">Правила</a></div>
+        <div><a href="{{ url_for('booking') }}">Записаться</a></div>
+      </div>
+    </div>
+    <div class="container tiny muted">© {{ year }} {{ BRAND.short }}. Все права защищены.</div>
+  </footer>
+
+  <!-- Тема (светлая/тёмная) -->
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem('elnata-theme');
+    if (saved) root.setAttribute('data-theme', saved);
+
+    const btn = document.getElementById('themeToggle');
+    if (btn) {
+      btn.onclick = () => {
+        const current = root.getAttribute('data-theme') || 'dark';
+        const next = current === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('elnata-theme', next);
+      };
+    }
+  </script>
+</body>
+</html>
